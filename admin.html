@@ -1,0 +1,1440 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Discord Role Shop</title>
+    <style>
+        /* Admin Panel Styles */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            color: #333;
+        }
+
+        .admin-container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .admin-header {
+            background: white;
+            padding: 30px;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            margin-bottom: 30px;
+            text-align: center;
+        }
+
+        .admin-nav {
+            display: flex;
+            gap: 10px;
+            margin: 30px 0;
+            flex-wrap: wrap;
+            justify-content: center;
+        }
+
+        .nav-btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-size: 14px;
+            font-weight: 500;
+        }
+
+        .nav-btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .nav-btn.active {
+            background: #4f46e5;
+        }
+
+        .admin-section {
+            background: white;
+            border-radius: 15px;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.1);
+            padding: 30px;
+            margin-bottom: 30px;
+            display: none;
+        }
+
+        .admin-section.active {
+            display: block;
+        }
+
+        .form-group {
+            margin-bottom: 20px;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #374151;
+        }
+
+        .form-control {
+            width: 100%;
+            padding: 12px;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            font-size: 14px;
+            transition: border-color 0.3s ease;
+        }
+
+        .form-control:focus {
+            outline: none;
+            border-color: #667eea;
+        }
+
+        .btn {
+            background: #667eea;
+            color: white;
+            border: none;
+            padding: 12px 24px;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 14px;
+            font-weight: 500;
+            transition: all 0.3s ease;
+        }
+
+        .btn:hover {
+            background: #5a6fd8;
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: #10b981;
+        }
+
+        .btn-success:hover {
+            background: #059669;
+        }
+
+        .btn-danger {
+            background: #ef4444;
+        }
+
+        .btn-danger:hover {
+            background: #dc2626;
+        }
+
+        .btn-warning {
+            background: #f59e0b;
+        }
+
+        .btn-warning:hover {
+            background: #d97706;
+        }
+
+        .data-table {
+            width: 100%;
+            border-collapse: collapse;
+            margin-top: 20px;
+        }
+
+        .data-table th,
+        .data-table td {
+            padding: 12px;
+            text-align: left;
+            border-bottom: 1px solid #e5e7eb;
+        }
+
+        .data-table th {
+            background: #f9fafb;
+            font-weight: 600;
+        }
+
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, #667eea, #764ba2);
+            color: white;
+            padding: 24px;
+            border-radius: 12px;
+            text-align: center;
+        }
+
+        .stat-value {
+            font-size: 2.5em;
+            font-weight: bold;
+            margin-bottom: 8px;
+        }
+
+        .stat-label {
+            font-size: 1em;
+            opacity: 0.9;
+        }
+
+        .message {
+            padding: 12px 20px;
+            border-radius: 8px;
+            margin: 10px 0;
+            display: none;
+        }
+
+        .message.success {
+            background: #d1fae5;
+            color: #065f46;
+            border: 1px solid #10b981;
+        }
+
+        .message.error {
+            background: #fee2e2;
+            color: #991b1b;
+            border: 1px solid #ef4444;
+        }
+
+        .log-container {
+            max-height: 400px;
+            overflow-y: auto;
+            border: 2px solid #e5e7eb;
+            border-radius: 8px;
+            padding: 15px;
+        }
+
+        .log-entry {
+            padding: 10px;
+            margin-bottom: 10px;
+            border-left: 4px solid #667eea;
+            background: #f9fafb;
+            border-radius: 4px;
+        }
+
+        .log-timestamp {
+            font-size: 12px;
+            color: #6b7280;
+        }
+
+        .achievement-condition {
+            display: grid;
+            grid-template-columns: 1fr 1fr auto;
+            gap: 15px;
+            align-items: center;
+            margin-bottom: 15px;
+        }
+
+        @media (max-width: 768px) {
+            .admin-nav {
+                flex-direction: column;
+            }
+
+            .nav-btn {
+                width: 100%;
+            }
+
+            .stats-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .achievement-condition {
+                grid-template-columns: 1fr;
+                gap: 10px;
+            }
+        }
+    </style>
+</head>
+<body>
+    <div class="admin-container">
+        <div class="admin-header">
+            <h1>🔧 Admin Panel - Discord Role Shop</h1>
+            <p>จัดการระบบ Discord Role Shop</p>
+        </div>
+
+        <div class="admin-nav">
+            <button class="nav-btn active" onclick="showSection('overview')">ภาพรวม</button>
+            <button class="nav-btn" onclick="showSection('roles')">จัดการยศ</button>
+            <button class="nav-btn" onclick="showSection('users')">จัดการผู้ใช้</button>
+            <button class="nav-btn" onclick="showSection('achievements')">ความสำเร็จ</button>
+            <button class="nav-btn" onclick="showSection('categories')">หมวดหมู่</button>
+            <button class="nav-btn" onclick="showSection('logs')">ระบบ Log</button>
+            <button class="nav-btn" onclick="showSection('backup')">สำรองข้อมูล</button>
+            <button class="nav-btn" onclick="showSection('sync')">ซิงค์ Discord</button>
+            <button class="nav-btn" onclick="showSection('userdetails')">สถิติผู้ใช้</button>
+            <button class="nav-btn" onclick="showSection('bulkactions')">จัดการแบบกลุ่ม</button>
+        </div>
+
+        <div id="messageArea"></div>
+
+        <!-- Overview Section -->
+        <div id="overview" class="admin-section active">
+            <h2>📊 ภาพรวมระบบ</h2>
+            <div class="stats-grid" id="systemStats">
+                <!-- Stats will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Roles Management Section -->
+        <div id="roles" class="admin-section">
+            <h2>👑 จัดการยศ</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>เพิ่มยศใหม่</h3>
+                <div class="form-group">
+                    <label>ชื่อยศ:</label>
+                    <input type="text" id="newRoleName" class="form-control" placeholder="กรอกชื่อยศ">
+                </div>
+                <div class="form-group">
+                    <label>ราคา (XP):</label>
+                    <input type="number" id="newRolePrice" class="form-control" placeholder="กรอกราคา">
+                </div>
+                <div class="form-group">
+                    <label>หมวดหมู่:</label>
+                    <select id="newRoleCategory" class="form-control">
+                        <!-- Categories will be loaded here -->
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label>สียศ:</label>
+                    <input type="color" id="newRoleColor" class="form-control" value="#000000">
+                </div>
+                <button onclick="addNewRole()" class="btn btn-success">เพิ่มยศใหม่</button>
+            </div>
+
+            <div>
+                <h3>ยศทั้งหมด</h3>
+                <table class="data-table" id="rolesTable">
+                    <thead>
+                        <tr>
+                            <th>ชื่อยศ</th>
+                            <th>ราคา</th>
+                            <th>หมวดหมู่</th>
+                            <th>การกระทำ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="rolesTableBody">
+                        <!-- Roles will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Users Management Section -->
+        <div id="users" class="admin-section">
+            <h2>👥 จัดการผู้ใช้</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>โอน XP</h3>
+                <div class="form-group">
+                    <label>จาก User ID:</label>
+                    <input type="text" id="fromUserId" class="form-control" placeholder="กรอก User ID ต้นทาง">
+                </div>
+                <div class="form-group">
+                    <label>ไป User ID:</label>
+                    <input type="text" id="toUserId" class="form-control" placeholder="กรอก User ID ปลายทาง">
+                </div>
+                <div class="form-group">
+                    <label>จำนวน XP:</label>
+                    <input type="number" id="transferAmount" class="form-control" placeholder="กรอกจำนวน XP">
+                </div>
+                <button onclick="transferXP()" class="btn btn-warning">โอน XP</button>
+            </div>
+
+            <div>
+                <h3>ผู้ใช้ทั้งหมด</h3>
+                <table class="data-table" id="usersTable">
+                    <thead>
+                        <tr>
+                            <th>User ID</th>
+                            <th>ชื่อผู้ใช้</th>
+                            <th>XP</th>
+                            <th>Level</th>
+                            <th>การกระทำ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="usersTableBody">
+                        <!-- Users will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Achievements Section -->
+        <div id="achievements" class="admin-section">
+            <h2>🏆 จัดการความสำเร็จ</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>เพิ่มความสำเร็จใหม่</h3>
+                <div class="form-group">
+                    <label>ID ความสำเร็จ:</label>
+                    <input type="text" id="newAchievementId" class="form-control" placeholder="กรอก ID (ภาษาอังกฤษ)">
+                </div>
+                <div class="form-group">
+                    <label>ชื่อความสำเร็จ:</label>
+                    <input type="text" id="newAchievementName" class="form-control" placeholder="กรอกชื่อความสำเร็จ">
+                </div>
+                <div class="form-group">
+                    <label>คำอธิบาย:</label>
+                    <textarea id="newAchievementDescription" class="form-control" placeholder="กรอกคำอธิบาย"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>รางวัล XP:</label>
+                    <input type="number" id="newAchievementReward" class="form-control" placeholder="กรอกจำนวน XP รางวัล">
+                </div>
+                <div class="form-group">
+                    <label>Emoji:</label>
+                    <input type="text" id="newAchievementEmoji" class="form-control" placeholder="🏆">
+                </div>
+                <div class="achievement-condition">
+                    <div>
+                        <label>เงื่อนไข:</label>
+                        <select id="newAchievementCondition" class="form-control">
+                            <!-- Conditions will be loaded here -->
+                        </select>
+                    </div>
+                    <div>
+                        <label>ค่าที่ต้องการ:</label>
+                        <input type="number" id="newAchievementValue" class="form-control" placeholder="กรอกค่าที่ต้องการ">
+                    </div>
+                    <div>
+                        <button onclick="addNewAchievement()" class="btn btn-success">เพิ่มความสำเร็จ</button>
+                    </div>
+                </div>
+            </div>
+
+            <div>
+                <h3>ความสำเร็จทั้งหมด</h3>
+                <table class="data-table" id="achievementsTable">
+                    <thead>
+                        <tr>
+                            <th>Emoji</th>
+                            <th>ชื่อ</th>
+                            <th>คำอธิบาย</th>
+                            <th>รางวัล</th>
+                            <th>เงื่อนไข</th>
+                            <th>การกระทำ</th>
+                        </tr>
+                    </thead>
+                    <tbody id="achievementsTableBody">
+                        <!-- Achievements will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <!-- Categories Section -->
+        <div id="categories" class="admin-section">
+            <h2>📁 จัดการหมวดหมู่</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>เพิ่มหมวดหมู่ใหม่</h3>
+                <div class="form-group">
+                    <label>ID หมวดหมู่:</label>
+                    <input type="text" id="newCategoryId" class="form-control" placeholder="กรอก ID (ภาษาอังกฤษ)">
+                </div>
+                <div class="form-group">
+                    <label>ชื่อหมวดหมู่:</label>
+                    <input type="text" id="newCategoryName" class="form-control" placeholder="กรอกชื่อหมวดหมู่">
+                </div>
+                <div class="form-group">
+                    <label>คำอธิบาย:</label>
+                    <input type="text" id="newCategoryDescription" class="form-control" placeholder="กรอกคำอธิบาย">
+                </div>
+                <div class="form-group">
+                    <label>Emoji:</label>
+                    <input type="text" id="newCategoryEmoji" class="form-control" placeholder="📁">
+                </div>
+                <button onclick="addNewCategory()" class="btn btn-success">เพิ่มหมวดหมู่</button>
+            </div>
+
+            <div>
+                <h3>หมวดหมู่ทั้งหมด</h3>
+                <div id="categoriesList">
+                    <!-- Categories will be loaded here -->
+                </div>
+            </div>
+        </div>
+
+        <!-- Logs Section -->
+        <div id="logs" class="admin-section">
+            <h2>📋 ระบบ Log</h2>
+
+            <div style="margin-bottom: 20px;">
+                <label>กรอง Log:</label>
+                <select id="logFilter" class="form-control" onchange="loadLogs()" style="display: inline-block; width: 200px; margin: 0 10px;">
+                    <option value="">ทั้งหมด</option>
+                    <option value="admin_actions">การกระทำแอดมิน</option>
+                    <option value="xp_transfer">โอน XP</option>
+                    <option value="purchase">ซื้อยศ</option>
+                    <option value="broadcast">ประกาศ</option>
+                </select>
+                <button onclick="loadLogs()" class="btn">รีเฟรช</button>
+                <button onclick="clearLogs()" class="btn btn-danger">ลบ Log ทั้งหมด</button>
+            </div>
+
+            <div class="log-container" id="logContainer">
+                <!-- Logs will be loaded here -->
+            </div>
+        </div>
+
+        <!-- Backup Section -->
+        <div id="backup" class="admin-section">
+            <h2>💾 สำรองข้อมูล</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>สำรองข้อมูล</h3>
+                <button onclick="downloadBackup()" class="btn btn-success">ดาวน์โหลดข้อมูลสำรอง</button>
+            </div>
+
+            <div>
+                <h3>กู้คืนข้อมูล</h3>
+                <div class="form-group">
+                    <label>อัปโหลดไฟล์สำรอง:</label>
+                    <input type="file" id="backupFile" class="form-control" accept=".json">
+                </div>
+                <button onclick="restoreBackup()" class="btn btn-warning">กู้คืนข้อมูล</button>
+                <p style="margin-top: 10px; color: #ef4444; font-size: 14px;">
+                    ⚠️ การกู้คืนข้อมูลจะเขียนทับข้อมูลปัจจุบัน กรุณาสำรองข้อมูลก่อน
+                </p>
+            </div>
+        </div>
+
+        <!-- Sync Section -->
+        <div id="sync" class="admin-section">
+            <h2>🔄 ซิงค์ Discord</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>ซิงค์ข้อมูลกับ Discord</h3>
+                <p>ซิงค์ยศและข้อมูลผู้ใช้จาก Discord มายังระบบเว็บไซต์</p>
+                <button onclick="syncDiscord()" class="btn btn-success">ซิงค์ข้อมูล</button>
+            </div>
+        </div>
+
+        <!-- User Details Section -->
+        <div id="userdetails" class="admin-section">
+            <h2>👤 สถิติผู้ใช้แบบละเอียด</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>ค้นหาผู้ใช้</h3>
+                <div class="form-group">
+                    <input type="text" id="searchUserId" class="form-control" placeholder="กรอก User ID">
+                    <button onclick="searchUserDetails()" class="btn btn-primary">ค้นหา</button>
+                </div>
+            </div>
+
+            <div id="userDetailsResult" style="display: none;">
+                <!-- User details will be displayed here -->
+            </div>
+        </div>
+
+        <!-- Bulk Actions Section -->
+        <div id="bulkactions" class="admin-section">
+            <h2>⚡ จัดการแบบกลุ่ม</h2>
+
+            <div style="margin-bottom: 30px;">
+                <h3>ส่งข้อความประกาศ</h3>
+                <div class="form-group">
+                    <label>หัวข้อ:</label>
+                    <input type="text" id="announceTitle" class="form-control" placeholder="หัวข้อประกาศ">
+                </div>
+                <div class="form-group">
+                    <label>ข้อความ:</label>
+                    <textarea id="announceMessage" class="form-control" placeholder="ข้อความประกาศ"></textarea>
+                </div>
+                <div class="form-group">
+                    <label>ประเภท:</label>
+                    <select id="announceType" class="form-control">
+                        <option value="info">ข้อมูล</option>
+                        <option value="success">สำเร็จ</option>
+                        <option value="warning">คำเตือน</option>
+                        <option value="error">ข้อผิดพลาด</option>
+                    </select>
+                </div>
+                <button onclick="sendAnnouncement()" class="btn btn-primary">ส่งประกาศ</button>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <h3>จัดการ XP แบบกลุ่ม</h3>
+                <div class="form-group">
+                    <label>การกระทำ:</label>
+                    <select id="bulkAction" class="form-control">
+                        <option value="add_all">เพิ่ม XP ให้ทุกคน</option>
+                        <option value="multiply_all">คูณ XP ทุกคน</option>
+                        <option value="set_all">ตั้ง XP ทุกคนเท่ากัน</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <input type="number" id="bulkAmount" class="form-control" placeholder="จำนวน/อัตราคูณ">
+                </div>
+                <button onclick="bulkManageXP()" class="btn btn-warning">ดำเนินการ</button>
+            </div>
+
+            <div style="margin-bottom: 30px;">
+                <h3>สร้างรหัสเข้าสู่ระบบ</h3>
+                <div class="form-group">
+                    <input type="text" id="generateCodeUserId" class="form-control" placeholder="User ID">
+                </div>
+                <button onclick="generateUserCode()" class="btn btn-success">สร้างรหัส</button>
+                <div id="generatedCodeResult" style="margin-top: 15px; display: none;">
+                    <!-- Generated code will be shown here -->
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        let currentSection = 'overview';
+        let achievementConditions = [];
+
+        function showSection(section) {
+            // Hide all sections
+            document.querySelectorAll('.admin-section').forEach(s => s.classList.remove('active'));
+            document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+
+            // Show selected section
+            document.getElementById(section).classList.add('active');
+            event.target.classList.add('active');
+
+            currentSection = section;
+
+            // Load data for the section
+            switch(section) {
+                case 'overview':
+                    loadOverview();
+                    break;
+                case 'roles':
+                    loadRoles();
+                    loadCategories('newRoleCategory');
+                    break;
+                case 'users':
+                    loadUsers();
+                    break;
+                case 'achievements':
+                    loadAchievements();
+                    loadAchievementConditions();
+                    break;
+                case 'categories':
+                    loadCategoriesSection();
+                    break;
+                case 'logs':
+                    loadLogs();
+                    break;
+                case 'userdetails':
+                    document.getElementById('userDetailsResult').style.display = 'none';
+                    break;
+                case 'bulkactions':
+                    document.getElementById('generatedCodeResult').style.display = 'none';
+                    break;
+            }
+        }
+
+        function showMessage(message, type = 'success') {
+            const messageArea = document.getElementById('messageArea');
+            messageArea.innerHTML = `<div class="message ${type}" style="display: block;">${message}</div>`;
+            setTimeout(() => {
+                messageArea.innerHTML = '';
+            }, 5000);
+        }
+
+        // Overview functions
+        async function loadOverview() {
+            try {
+                const [usersRes, rolesRes, healthRes] = await Promise.all([
+                    fetch('/api/users'),
+                    fetch('/api/roles'),
+                    fetch('/api/admin/system-health')
+                ]);
+
+                const users = await usersRes.json();
+                const roles = await rolesRes.json();
+                const health = await healthRes.json();
+
+                const totalUsers = Object.keys(users).length;
+                const totalRoles = Object.keys(roles).length;
+                const totalXP = Object.values(users).reduce((sum, user) => sum + (user.xp || 0), 0);
+                const totalSales = Object.values(users).reduce((sum, user) => sum + (user.total_spent || 0), 0);
+
+                document.getElementById('systemStats').innerHTML = `
+                    <div class="stat-card">
+                        <div class="stat-value">${totalUsers.toLocaleString()}</div>
+                        <div class="stat-label">ผู้ใช้ทั้งหมด</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalRoles.toLocaleString()}</div>
+                        <div class="stat-label">ยศที่มีขาย</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${totalXP.toLocaleString()}</div>
+                        <div class="stat-label">XP รวมทั้งหมด</div>
+                    </div>
+                    <div class="stat-card">
+                        <div class="stat-value">${health.bot_connected_guilds || 0}</div>
+                        <div class="stat-label">เซิร์ฟเวอร์ที่เชื่อมต่อ</div>
+                    </div>
+                `;
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดภาพรวม', 'error');
+            }
+        }
+
+        // Role management functions
+        async function loadRoles() {
+            try {
+                const response = await fetch('/api/roles');
+                const roles = await response.json();
+
+                const tbody = document.getElementById('rolesTableBody');
+                tbody.innerHTML = '';
+
+                for (const [roleId, roleData] of Object.entries(roles)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${roleData.name}</td>
+                        <td>${roleData.price.toLocaleString()} XP</td>
+                        <td>${roleData.category || 'ไม่ระบุ'}</td>
+                        <td>
+                            <button onclick="editRole('${roleId}')" class="btn btn-warning">แก้ไข</button>
+                            <button onclick="deleteRole('${roleId}')" class="btn btn-danger">ลบ</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดรายการยศ', 'error');
+            }
+        }
+
+        async function addNewRole() {
+            const name = document.getElementById('newRoleName').value;
+            const price = document.getElementById('newRolePrice').value;
+            const category = document.getElementById('newRoleCategory').value;
+            const color = document.getElementById('newRoleColor').value;
+
+            if (!name || !price) {
+                showMessage('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/roles', {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        role_name: name,
+                        price: parseInt(price),
+                        category: category,
+                        color: color
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('เพิ่มยศใหม่สำเร็จ!');
+                    document.getElementById('newRoleName').value = '';
+                    document.getElementById('newRolePrice').value = '';
+                    loadRoles();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการเพิ่มยศ', 'error');
+            }
+        }
+
+        async function deleteRole(roleId) {
+            if (!confirm('คุณแน่ใจที่จะลบยศนี้?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/roles/${roleId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('ลบยศสำเร็จ!');
+                    loadRoles();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการลบยศ', 'error');
+            }
+        }
+
+        async function editRole(roleId) {
+            const roleName = prompt('ชื่อยศใหม่:');
+            const priceStr = prompt('ราคาใหม่ (XP):');
+            const category = prompt('หมวดหมู่ใหม่:');
+
+            if (!roleName && !priceStr && !category) {
+                showMessage('ไม่มีการเปลี่ยนแปลงข้อมูล', 'error');
+                return;
+            }
+
+            const updateData = {};
+            if (roleName) updateData.role_name = roleName;
+            if (priceStr) {
+                const price = parseInt(priceStr);
+                if (isNaN(price) || price <= 0) {
+                    showMessage('ราคาต้องเป็นตัวเลขที่มากกว่า 0', 'error');
+                    return;
+                }
+                updateData.price = price;
+            }
+            if (category) updateData.category = category;
+
+            try {
+                const response = await fetch(`/api/admin/roles/${roleId}`, {
+                    method: 'PUT',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(updateData)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('แก้ไขยศสำเร็จ!');
+                    loadRoles();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการแก้ไขยศ', 'error');
+            }
+        }
+
+        async function manageUserXP(userId) {
+            const action = prompt('เลือกการกระทำ: add (เพิ่ม), set (ตั้งค่า), remove (ลด)');
+            if (!['add', 'set', 'remove'].includes(action)) {
+                showMessage('การกระทำไม่ถูกต้อง', 'error');
+                return;
+            }
+
+            const amountStr = prompt('จำนวน XP:');
+            const amount = parseInt(amountStr);
+            if (isNaN(amount) || amount < 0) {
+                showMessage('จำนวน XP ต้องเป็นตัวเลขที่มากกว่าหรือเท่ากับ 0', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/xp', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        user_id: userId,
+                        action: action,
+                        amount: amount
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage(result.message);
+                    loadUsers();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการจัดการ XP', 'error');
+            }
+        }
+
+        // User management functions
+        async function loadUsers() {
+            try {
+                const response = await fetch('/api/users');
+                const users = await response.json();
+
+                const tbody = document.getElementById('usersTableBody');
+                tbody.innerHTML = '';
+
+                for (const [userId, userData] of Object.entries(users)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${userId}</td>
+                        <td>${userData.username}</td>
+                        <td>${userData.xp.toLocaleString()}</td>
+                        <td>${userData.level || 1}</td>
+                        <td>
+                            <button onclick="manageUserXP('${userId}')" class="btn">จัดการ XP</button>
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดรายการผู้ใช้', 'error');
+            }
+        }
+
+        async function transferXP() {
+            const fromUserId = document.getElementById('fromUserId').value;
+            const toUserId = document.getElementById('toUserId').value;
+            const amount = document.getElementById('transferAmount').value;
+
+            if (!fromUserId || !toUserId || !amount) {
+                showMessage('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/transfer-xp', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        from_user_id: fromUserId,
+                        to_user_id: toUserId,
+                        amount: parseInt(amount)
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('โอน XP สำเร็จ!');
+                    document.getElementById('fromUserId').value = '';
+                    document.getElementById('toUserId').value = '';
+                    document.getElementById('transferAmount').value = '';
+                    loadUsers();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโอน XP', 'error');
+            }
+        }
+
+        // Achievement management functions
+        async function loadAchievements() {
+            try {
+                const response = await fetch('/api/achievements');
+                const achievements = await response.json();
+
+                const tbody = document.getElementById('achievementsTableBody');
+                tbody.innerHTML = '';
+
+                for (const [achievementId, achievementData] of Object.entries(achievements)) {
+                    const row = document.createElement('tr');
+                    row.innerHTML = `
+                        <td>${achievementData.emoji}</td>
+                        <td>${achievementData.name}</td>
+                        <td>${achievementData.description}</td>
+                        <td>${achievementData.reward} XP</td>
+                        <td>${achievementData.condition_type || 'ไม่ระบุ'}: ${achievementData.required_value || 0}</td>
+                        <td>
+                            ${achievementData.deletable !== false ?
+                                `<button onclick="deleteAchievement('${achievementId}')" class="btn btn-danger">ลบ</button>` :
+                                '<span style="color: #6b7280;">ไม่สามารถลบ</span>'
+                            }
+                        </td>
+                    `;
+                    tbody.appendChild(row);
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดความสำเร็จ', 'error');
+            }
+        }
+
+        async function loadAchievementConditions() {
+            try {
+                const response = await fetch('/api/admin/achievement-conditions');
+                const data = await response.json();
+
+                if (data.success) {
+                    achievementConditions = data.conditions;
+                    const select = document.getElementById('newAchievementCondition');
+                    select.innerHTML = '';
+
+                    data.conditions.forEach(condition => {
+                        const option = document.createElement('option');
+                        option.value = condition.value;
+                        option.textContent = condition.label;
+                        select.appendChild(option);
+                    });
+                }
+            } catch (error) {
+                console.error('Error loading achievement conditions:', error);
+            }
+        }
+
+        async function addNewAchievement() {
+            const id = document.getElementById('newAchievementId').value;
+            const name = document.getElementById('newAchievementName').value;
+            const description = document.getElementById('newAchievementDescription').value;
+            const reward = document.getElementById('newAchievementReward').value;
+            const emoji = document.getElementById('newAchievementEmoji').value;
+            const conditionType = document.getElementById('newAchievementCondition').value;
+            const requiredValue = document.getElementById('newAchievementValue').value;
+
+            if (!id || !name || !description || !reward || !conditionType || !requiredValue) {
+                showMessage('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/achievements', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        achievement_id: id,
+                        name: name,
+                        description: description,
+                        reward: parseInt(reward),
+                        emoji: emoji,
+                        condition_type: conditionType,
+                        required_value: parseInt(requiredValue)
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('เพิ่มความสำเร็จใหม่สำเร็จ!');
+                    // Clear form
+                    document.getElementById('newAchievementId').value = '';
+                    document.getElementById('newAchievementName').value = '';
+                    document.getElementById('newAchievementDescription').value = '';
+                    document.getElementById('newAchievementReward').value = '';
+                    document.getElementById('newAchievementEmoji').value = '🏆';
+                    document.getElementById('newAchievementValue').value = '';
+                    loadAchievements();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการเพิ่มความสำเร็จ', 'error');
+            }
+        }
+
+        async function deleteAchievement(achievementId) {
+            if (!confirm('คุณแน่ใจที่จะลบความสำเร็จนี้?')) return;
+
+            try {
+                const response = await fetch(`/api/admin/achievements/${achievementId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('ลบความสำเร็จสำเร็จ!');
+                    loadAchievements();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการลบความสำเร็จ', 'error');
+            }
+        }
+
+        // Categories management functions
+        async function loadCategories(selectId) {
+            try {
+                const response = await fetch('/api/categories');
+                const categories = await response.json();
+
+                if (selectId) {
+                    const select = document.getElementById(selectId);
+                    select.innerHTML = '';
+
+                    for (const [categoryId, categoryData] of Object.entries(categories)) {
+                        const option = document.createElement('option');
+                        option.value = categoryId;
+                        option.textContent = categoryData.name;
+                        select.appendChild(option);
+                    }
+                }
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        async function loadCategoriesSection() {
+            try {
+                const response = await fetch('/api/categories');
+                const categories = await response.json();
+
+                const container = document.getElementById('categoriesList');
+                container.innerHTML = '';
+
+                for (const [categoryId, categoryData] of Object.entries(categories)) {
+                    const categoryDiv = document.createElement('div');
+                    categoryDiv.className = 'stat-card';
+                    categoryDiv.style.marginBottom = '15px';
+                    categoryDiv.innerHTML = `
+                        <h4>${categoryData.emoji} ${categoryData.name}</h4>
+                        <p>${categoryData.description}</p>
+                        <button onclick="deleteCategory('${categoryId}')" class="btn btn-danger">ลบ</button>
+                    `;
+                    container.appendChild(categoryDiv);
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดหมวดหมู่', 'error');
+            }
+        }
+
+        async function addNewCategory() {
+            const id = document.getElementById('newCategoryId').value;
+            const name = document.getElementById('newCategoryName').value;
+            const description = document.getElementById('newCategoryDescription').value;
+            const emoji = document.getElementById('newCategoryEmoji').value;
+
+            if (!id || !name) {
+                showMessage('กรุณากรอก ID และชื่อหมวดหมู่', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/categories', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        category_id: id,
+                        name: name,
+                        description: description,
+                        emoji: emoji || '📁'
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('เพิ่มหมวดหมู่สำเร็จ!');
+                    document.getElementById('newCategoryId').value = '';
+                    document.getElementById('newCategoryName').value = '';
+                    document.getElementById('newCategoryDescription').value = '';
+                    document.getElementById('newCategoryEmoji').value = '';
+                    loadCategoriesSection();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการเพิ่มหมวดหมู่', 'error');
+            }
+        }
+
+        async function deleteCategory(categoryId) {
+            if (!confirm('คุณแน่ใจที่จะลบหมวดหมู่นี้? ยศในหมวดหมู่นี้จะถูกลบด้วย')) return;
+
+            try {
+                const response = await fetch(`/api/admin/categories/${categoryId}`, {
+                    method: 'DELETE'
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('ลบหมวดหมู่สำเร็จ!');
+                    loadCategoriesSection();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการลบหมวดหมู่', 'error');
+            }
+        }
+
+        // Logs functions
+        async function loadLogs() {
+            try {
+                const filter = document.getElementById('logFilter').value;
+                const url = `/api/logs?limit=100${filter ? `&type=${filter}` : ''}`;
+
+                const response = await fetch(url);
+                const data = await response.json();
+
+                if (data.success) {
+                    const container = document.getElementById('logContainer');
+                    container.innerHTML = '';
+
+                    if (data.logs.length === 0) {
+                        container.innerHTML = '<p>ไม่มี log</p>';
+                        return;
+                    }
+
+                    data.logs.forEach(log => {
+                        const logEntry = document.createElement('div');
+                        logEntry.className = 'log-entry';
+                        logEntry.innerHTML = `
+                            <div class="log-timestamp">${new Date(log.timestamp).toLocaleString('th-TH')}</div>
+                            <div><strong>${log.type}:</strong> ${log.message}</div>
+                        `;
+                        container.appendChild(logEntry);
+                    });
+                } else {
+                    showMessage('ไม่สามารถโหลด log ได้', 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลด log', 'error');
+            }
+        }
+
+        async function clearLogs() {
+            if (!confirm('คุณแน่ใจที่จะลบ log ทั้งหมด?')) return;
+
+            try {
+                const response = await fetch('/api/admin/logs/clear', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('ลบ log สำเร็จ!');
+                    loadLogs();
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการลบ log', 'error');
+            }
+        }
+
+        // Backup functions
+        async function downloadBackup() {
+            try {
+                const response = await fetch('/api/admin/backup');
+                const blob = await response.blob();
+
+                const url = window.URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = `discord_bot_backup_${new Date().toISOString().split('T')[0]}.json`;
+                document.body.appendChild(a);
+                a.click();
+                window.URL.revokeObjectURL(url);
+                document.body.removeChild(a);
+
+                showMessage('ดาวน์โหลดข้อมูลสำรองสำเร็จ!');
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการดาวน์โหลด', 'error');
+            }
+        }
+
+        async function restoreBackup() {
+            const fileInput = document.getElementById('backupFile');
+            const file = fileInput.files[0];
+
+            if (!file) {
+                showMessage('กรุณาเลือกไฟล์สำรอง', 'error');
+                return;
+            }
+
+            if (!confirm('คุณแน่ใจที่จะกู้คืนข้อมูล? ข้อมูลปัจจุบันจะถูกเขียนทับ')) return;
+
+            try {
+                const text = await file.text();
+                const backupData = JSON.parse(text);
+
+                const response = await fetch('/api/admin/restore', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify(backupData)
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('กู้คืนข้อมูลสำเร็จ!');
+                    fileInput.value = '';
+                    // Reload current section
+                    showSection(currentSection);
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการกู้คืน ไฟล์อาจเสียหาย', 'error');
+            }
+        }
+
+        // Sync functions
+        async function syncDiscord() {
+            try {
+                const response = await fetch('/api/admin/sync-discord', {
+                    method: 'POST'
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('ซิงค์ข้อมูลจาก Discord สำเร็จ!');
+                    if (currentSection === 'roles') {
+                        loadRoles();
+                    }
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการซิงค์', 'error');
+            }
+        }
+
+        // Search user details
+        async function searchUserDetails() {
+            const userId = document.getElementById('searchUserId').value.trim();
+            if (!userId) {
+                showMessage('กรุณากรอก User ID', 'error');
+                return;
+            }
+
+            try {
+                const [userResponse, statsResponse, rolesResponse] = await Promise.all([
+                    fetch('/api/users'),
+                    fetch(`/api/user/${userId}/stats`),
+                    fetch(`/api/user/${userId}/roles`)
+                ]);
+
+                const users = await userResponse.json();
+                const stats = await statsResponse.json();
+                const userRoles = await rolesResponse.json();
+
+                const user = users[userId];
+                if (!user) {
+                    showMessage('ไม่พบผู้ใช้', 'error');
+                    return;
+                }
+
+                const resultDiv = document.getElementById('userDetailsResult');
+                resultDiv.innerHTML = `
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-value">${user.username}</div>
+                            <div class="stat-label">ชื่อผู้ใช้</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${user.xp.toLocaleString()}</div>
+                            <div class="stat-label">XP ปัจจุบัน</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${user.level || 1}</div>
+                            <div class="stat-label">ระดับ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${userRoles.length}</div>
+                            <div class="stat-label">จำนวนยศ</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${stats.messages || 0}</div>
+                            <div class="stat-label">ข้อความที่ส่ง</div>
+                        </div>
+                        <div class="stat-card">
+                            <div class="stat-value">${(stats.total_spent || 0).toLocaleString()}</div>
+                            <div class="stat-label">XP ที่ใช้ไป</div>
+                        </div>
+                    </div>
+                `;
+                resultDiv.style.display = 'block';
+
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการค้นหา', 'error');
+            }
+        }
+
+        // Send announcement
+        async function sendAnnouncement() {
+            const title = document.getElementById('announceTitle').value;
+            const message = document.getElementById('announceMessage').value;
+            const type = document.getElementById('announceType').value;
+
+            if (!title || !message) {
+                showMessage('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/admin/broadcast', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        title: title,
+                        message: message,
+                        type: type
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage('ส่งประกาศสำเร็จ!');
+                    document.getElementById('announceTitle').value = '';
+                    document.getElementById('announceMessage').value = '';
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการส่งประกาศ', 'error');
+            }
+        }
+
+        // Bulk manage XP
+        async function bulkManageXP() {
+            const action = document.getElementById('bulkAction').value;
+            const amount = document.getElementById('bulkAmount').value;
+
+            if (!amount) {
+                showMessage('กรุณากรอกจำนวน', 'error');
+                return;
+            }
+
+            if (!confirm('คุณแน่ใจที่จะดำเนินการกับผู้ใช้ทุกคน?')) return;
+
+            try {
+                const response = await fetch('/api/admin/bulk-xp', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        action: action,
+                        amount: parseFloat(amount)
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    showMessage(result.message);
+                    document.getElementById('bulkAmount').value = '';
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการจัดการ XP', 'error');
+            }
+        }
+
+        // Generate user code
+        async function generateUserCode() {
+            const userId = document.getElementById('generateCodeUserId').value.trim();
+            if (!userId) {
+                showMessage('กรุณากรอก User ID', 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch(`/generate-code/${userId}`);
+                const result = await response.json();
+
+                if (result.success) {
+                    const resultDiv = document.getElementById('generatedCodeResult');
+                    resultDiv.innerHTML = `
+                        <div class="stat-card">
+                            <h4>รหัสเข้าสู่ระบบสำเร็จ!</h4>
+                            <p><strong>ผู้ใช้:</strong> ${result.username}</p>
+                            <p><strong>รหัส:</strong> <span style="font-size: 1.5rem; color: var(--accent-primary); font-weight: bold;">${result.login_code}</span></p>
+                        </div>
+                    `;
+                    resultDiv.style.display = 'block';
+                    document.getElementById('generateCodeUserId').value = '';
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการสร้างรหัส', 'error');
+            }
+        }
+
+        // Initialize admin panel
+        document.addEventListener('DOMContentLoaded', function() {
+            showSection('overview');
+        });
+    </script>
+</body>
+</html>

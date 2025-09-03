@@ -1,0 +1,1680 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Role Shop GODDA</title>
+    <link href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css" rel="stylesheet">
+    <style>
+        :root {
+            /* Default Theme */
+            --bg-primary: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            --bg-secondary: rgba(255, 255, 255, 0.95);
+            --bg-card: #ffffff;
+            --text-primary: #333333;
+            --text-secondary: #666666;
+            --text-light: #ffffff;
+            --accent-primary: #667eea;
+            --accent-secondary: #764ba2;
+            --success: #28a745;
+            --warning: #ffc107;
+            --danger: #dc3545;
+            --border: #e1e5e9;
+            --shadow: rgba(0, 0, 0, 0.1);
+        }
+
+        [data-theme="dark"] {
+            --bg-primary: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            --bg-secondary: rgba(26, 26, 46, 0.95);
+            --bg-card: #0f3460;
+            --text-primary: #e94560;
+            --text-secondary: #ffffff;
+            --text-light: #ffffff;
+            --accent-primary: #e94560;
+            --accent-secondary: #0f3460;
+            --success: #00d4aa;
+            --warning: #f39c12;
+            --danger: #e74c3c;
+            --border: #533483;
+            --shadow: rgba(233, 69, 96, 0.2);
+        }
+
+        [data-theme="neon"] {
+            --bg-primary: linear-gradient(135deg, #0c0c0c 0%, #1a1a1a 100%);
+            --bg-secondary: rgba(12, 12, 12, 0.98);
+            --bg-card: #1e1e1e;
+            --text-primary: #00ffff;
+            --text-secondary: #ffffff;
+            --text-light: #ffffff;
+            --accent-primary: #00ffff;
+            --accent-secondary: #ff00ff;
+            --success: #00ff00;
+            --warning: #ffff00;
+            --danger: #ff0000;
+            --border: #00ffff;
+            --shadow: rgba(0, 255, 255, 0.3);
+        }
+
+        [data-theme="sakura"] {
+            --bg-primary: linear-gradient(135deg, #ffecd2 0%, #fcb69f 100%);
+            --bg-secondary: rgba(255, 236, 210, 0.95);
+            --bg-card: #ffffff;
+            --text-primary: #8b4513;
+            --text-secondary: #d2691e;
+            --text-light: #ffffff;
+            --accent-primary: #ff69b4;
+            --accent-secondary: #ffb6c1;
+            --success: #32cd32;
+            --warning: #ffa500;
+            --danger: #dc143c;
+            --border: #dda0dd;
+            --shadow: rgba(255, 105, 180, 0.2);
+        }
+
+        [data-theme="ocean"] {
+            --bg-primary: linear-gradient(135deg, #006994 0%, #0077be 100%);
+            --bg-secondary: rgba(0, 105, 148, 0.95);
+            --bg-card: #e6f3ff;
+            --text-primary: #003d5c;
+            --text-secondary: #005c8a;
+            --text-light: #ffffff;
+            --accent-primary: #0077be;
+            --accent-secondary: #4da6d9;
+            --success: #20b2aa;
+            --warning: #ffa500;
+            --danger: #dc143c;
+            --border: #87ceeb;
+            --shadow: rgba(0, 119, 190, 0.2);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: var(--bg-primary);
+            min-height: 100vh;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+        }
+
+        .navbar {
+            background: var(--bg-secondary);
+            backdrop-filter: blur(20px);
+            padding: 1rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px var(--shadow);
+        }
+
+        .navbar .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 0 20px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .logo {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .theme-selector {
+            display: flex;
+            gap: 10px;
+            align-items: center;
+        }
+
+        .theme-btn {
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            border: 2px solid var(--border);
+            cursor: pointer;
+            transition: transform 0.2s;
+        }
+
+        .theme-btn:hover {
+            transform: scale(1.1);
+        }
+
+        .theme-btn.active {
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 10px var(--shadow);
+        }
+
+        .theme-default { background: linear-gradient(45deg, #667eea, #764ba2); }
+        .theme-dark { background: linear-gradient(45deg, #1a1a2e, #e94560); }
+        .theme-neon { background: linear-gradient(45deg, #00ffff, #ff00ff); }
+        .theme-sakura { background: linear-gradient(45deg, #ff69b4, #ffb6c1); }
+        .theme-ocean { background: linear-gradient(45deg, #006994, #0077be); }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+
+        .header {
+            text-align: center;
+            margin-bottom: 40px;
+            color: var(--text-light);
+        }
+
+        .header h1 {
+            font-size: 3rem;
+            margin-bottom: 10px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            background: linear-gradient(45deg, var(--accent-primary), var(--accent-secondary));
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+
+        .stats-overview {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-bottom: 30px;
+        }
+
+        .stat-card {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 20px;
+            text-align: center;
+            box-shadow: 0 5px 15px var(--shadow);
+            border: 1px solid var(--border);
+            transition: transform 0.3s;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-5px);
+        }
+
+        .stat-card .icon {
+            font-size: 2rem;
+            color: var(--accent-primary);
+            margin-bottom: 10px;
+        }
+
+        .stat-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--text-primary);
+        }
+
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+
+        .user-section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .user-input {
+            display: flex;
+            gap: 15px;
+            margin-bottom: 20px;
+            flex-wrap: wrap;
+        }
+
+        .user-input input {
+            flex: 1;
+            padding: 12px 15px;
+            border: 2px solid var(--border);
+            border-radius: 8px;
+            font-size: 16px;
+            background: var(--bg-card);
+            color: var(--text-primary);
+            transition: border-color 0.3s;
+        }
+
+        .user-input input:focus {
+            outline: none;
+            border-color: var(--accent-primary);
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .btn {
+            padding: 12px 25px;
+            border: none;
+            border-radius: 8px;
+            cursor: pointer;
+            font-size: 16px;
+            transition: all 0.3s;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: var(--text-light);
+        }
+
+        .btn-primary:hover {
+            background: var(--accent-secondary);
+            transform: translateY(-2px);
+        }
+
+        .btn-success {
+            background: var(--success);
+            color: var(--text-light);
+        }
+
+        .btn-success:hover {
+            background: #218838;
+            transform: translateY(-2px);
+        }
+
+        .btn:disabled {
+            background: #6c757d;
+            cursor: not-allowed;
+            transform: none;
+        }
+
+        .user-profile {
+            display: none;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 20px;
+            margin-top: 20px;
+        }
+
+        .profile-card {
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            color: var(--text-light);
+            padding: 20px;
+            border-radius: 10px;
+            text-align: center;
+        }
+
+        .profile-card h3 {
+            font-size: 2rem;
+            margin-bottom: 5px;
+        }
+
+        .tabs {
+            display: flex;
+            background: var(--bg-card);
+            border-radius: 10px;
+            margin-bottom: 20px;
+            overflow: hidden;
+            box-shadow: 0 2px 10px var(--shadow);
+        }
+
+        .tab {
+            flex: 1;
+            padding: 15px 20px;
+            background: transparent;
+            border: none;
+            cursor: pointer;
+            font-size: 16px;
+            color: var(--text-secondary);
+            transition: all 0.3s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            gap: 8px;
+        }
+
+        .tab.active {
+            background: var(--accent-primary);
+            color: var(--text-light);
+        }
+
+        .tab:hover:not(.active) {
+            background: var(--border);
+        }
+
+        .tab-content {
+            display: none;
+        }
+
+        .tab-content.active {
+            display: block;
+        }
+
+        .roles-section {
+            background: var(--bg-card);
+            border-radius: 15px;
+            padding: 30px;
+            box-shadow: 0 10px 30px var(--shadow);
+            border: 1px solid var(--border);
+        }
+
+        .category-section {
+            margin-bottom: 30px;
+        }
+
+        .category-header {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            margin-bottom: 20px;
+            padding-bottom: 10px;
+            border-bottom: 2px solid var(--border);
+        }
+
+        .category-header .emoji {
+            font-size: 1.5rem;
+        }
+
+        .category-header h3 {
+            color: var(--accent-primary);
+            font-size: 1.5rem;
+        }
+
+        .roles-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(300px, 1fr));
+            gap: 20px;
+        }
+
+        .role-card {
+            border: 2px solid var(--border);
+            border-radius: 10px;
+            padding: 20px;
+            transition: all 0.3s;
+            cursor: pointer;
+            background: var(--bg-card);
+        }
+
+        .role-card:hover {
+            border-color: var(--accent-primary);
+            transform: translateY(-2px);
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .role-card h4 {
+            margin-bottom: 10px;
+            font-size: 1.3rem;
+            color: var(--text-primary);
+        }
+
+        .role-price {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent-primary);
+            margin-bottom: 15px;
+        }
+
+        .leaderboard-table {
+            width: 100%;
+            border-collapse: collapse;
+            background: var(--bg-card);
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 5px 15px var(--shadow);
+        }
+
+        .leaderboard-table th,
+        .leaderboard-table td {
+            padding: 15px;
+            text-align: left;
+            border-bottom: 1px solid var(--border);
+        }
+
+        .leaderboard-table th {
+            background: var(--accent-primary);
+            color: var(--text-light);
+            font-weight: 600;
+        }
+
+        .leaderboard-table tr:nth-child(even) {
+            background: rgba(102, 126, 234, 0.05);
+        }
+
+        .leaderboard-table tr:hover {
+            background: rgba(102, 126, 234, 0.1);
+        }
+
+        .rank {
+            font-weight: bold;
+            color: var(--accent-primary);
+        }
+
+        .message {
+            padding: 15px;
+            margin: 20px 0;
+            border-radius: 8px;
+            text-align: center;
+            animation: slideIn 0.3s ease;
+        }
+
+        .message.success {
+            background: rgba(40, 167, 69, 0.1);
+            color: var(--success);
+            border: 1px solid var(--success);
+        }
+
+        .message.error {
+            background: rgba(220, 53, 69, 0.1);
+            color: var(--danger);
+            border: 1px solid var(--danger);
+        }
+
+        /* Role Details Styles */
+        .role-details-section {
+            background: var(--bg-secondary);
+            padding: 20px;
+            border-radius: 10px;
+            border: 1px solid var(--border);
+        }
+
+        .role-details-section h3 {
+            margin: 0 0 15px 0;
+            color: var(--accent-primary);
+        }
+
+        .role-price-info {
+            text-align: center;
+            padding: 20px;
+            background: linear-gradient(135deg, var(--accent-primary), var(--accent-secondary));
+            border-radius: 10px;
+            color: white;
+        }
+
+        .role-price-large {
+            font-size: 2rem;
+            font-weight: bold;
+            margin-bottom: 5px;
+        }
+
+        .role-price-comparison {
+            font-size: 0.9rem;
+            opacity: 0.9;
+        }
+
+        .role-abilities-list {
+            display: grid;
+            gap: 8px;
+        }
+
+        .role-ability-item {
+            padding: 12px;
+            background: var(--bg-card);
+            border-radius: 6px;
+            border-left: 4px solid var(--accent-primary);
+            font-size: 0.95rem;
+        }
+
+        .role-stats {
+            display: grid;
+            gap: 10px;
+        }
+
+        .stat-item {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 10px;
+            background: var(--bg-card);
+            border-radius: 6px;
+        }
+
+        .stat-label {
+            font-weight: 500;
+            color: var(--text-secondary);
+        }
+
+        .stat-value {
+            font-weight: 600;
+        }
+
+        .stat-value.owned {
+            color: #4caf50;
+        }
+
+        .stat-value.affordable {
+            color: #ff9800;
+        }
+
+        .stat-value.expensive {
+            color: #f44336;
+        }
+
+        .role-actions {
+            display: flex;
+            gap: 10px;
+            margin-top: 10px;
+        }
+
+        .btn-primary, .btn-secondary {
+            padding: 8px 16px;
+            border: none;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            flex: 1;
+        }
+
+        .btn-primary {
+            background: var(--accent-primary);
+            color: white;
+        }
+
+        .btn-secondary {
+            background: var(--text-secondary);
+            color: white;
+        }
+
+        .btn-primary:hover, .btn-secondary:hover {
+            opacity: 0.9;
+        }
+
+        @keyframes slideIn {
+            from { transform: translateY(-20px); opacity: 0; }
+            to { transform: translateY(0); opacity: 1; }
+        }
+
+        .loading {
+            display: inline-block;
+            width: 20px;
+            height: 20px;
+            border: 3px solid rgba(255,255,255,.3);
+            border-radius: 50%;
+            border-top-color: #fff;
+            animation: spin 1s ease-in-out infinite;
+        }
+
+        @keyframes spin {
+            to { transform: rotate(360deg); }
+        }
+
+        .achievement-badge {
+            display: inline-block;
+            background: var(--warning);
+            color: var(--text-primary);
+            padding: 4px 8px;
+            border-radius: 12px;
+            font-size: 0.8rem;
+            margin: 2px;
+        }
+
+        @media (max-width: 768px) {
+            .header h1 {
+                font-size: 2rem;
+            }
+
+            .user-input {
+                flex-direction: column;
+            }
+
+            .roles-grid {
+                grid-template-columns: 1fr;
+            }
+
+            .stats-overview {
+                grid-template-columns: 1fr 1fr;
+            }
+
+            .navbar .container {
+                flex-direction: column;
+                gap: 15px;
+            }
+        }
+    </style>
+</head>
+<body data-theme="default">
+    <nav class="navbar">
+        <div class="container">
+            <div class="logo">
+                <i class="fas fa-crown"></i>
+                <span>Discord Role Shop</span>
+            </div>
+            <div class="theme-selector">
+                <span style="margin-right: 10px; color: var(--text-secondary);">Theme:</span>
+                <div class="theme-btn theme-default active" onclick="setTheme('default')" title="Default"></div>
+                <div class="theme-btn theme-dark" onclick="setTheme('dark')" title="Dark"></div>
+                <div class="theme-btn theme-neon" onclick="setTheme('neon')" title="Neon"></div>
+                <div class="theme-btn theme-sakura" onclick="setTheme('sakura')" title="Sakura"></div>
+                <div class="theme-btn theme-ocean" onclick="setTheme('ocean')" title="Ocean"></div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Announcement Popup -->
+    <div id="announcementModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 10000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: white; border-radius: 15px; max-width: 500px; width: 90%; max-height: 80vh; overflow-y: auto;">
+            <div id="announcementContent"></div>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="header">
+            <h1><i class="fas fa-trophy"></i> Discord Role Shop GODDA</h1>
+            <p>ซื้อยศด้วย XP ที่คุณสะสมได้จากการแชท เลเวลอัพ และทำภารกิจ</p>
+        </div>
+
+        <div class="stats-overview">
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-users"></i></div>
+                <div class="value" id="totalUsers">-</div>
+                <div class="label">ผู้ใช้ทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-crown"></i></div>
+                <div class="value" id="totalRoles">-</div>
+                <div class="label">ยศที่มีขาย</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-star"></i></div>
+                <div class="value" id="totalXP">-</div>
+                <div class="label">XP รวมทั้งหมด</div>
+            </div>
+            <div class="stat-card">
+                <div class="icon"><i class="fas fa-shopping-cart"></i></div>
+                <div class="value" id="totalSales">-</div>
+                <div class="label">ยอดขายรวม</div>
+            </div>
+        </div>
+
+        <div class="user-section">
+            <div class="user-input" id="loginSection">
+                <button class="btn btn-primary" onclick="loginWithDiscord()" style="width: 100%; padding: 15px; font-size: 18px;">
+                    <i class="fab fa-discord"></i> เข้าสู่ระบบด้วย Discord
+                </button>
+                <div style="text-align: center; width: 100%; color: var(--text-secondary); font-size: 0.9rem; margin-top: 10px;">
+                    <i class="fas fa-info-circle"></i> ใช้บัญชี Discord ของคุณเพื่อเข้าสู่ระบบ
+                </div>
+            </div>
+            <div id="userProfile" class="user-profile">
+                <div class="profile-card">
+                    <h3 id="userXP">0</h3>
+                    <p><i class="fas fa-coins"></i> Total XP</p>
+                </div>
+                <div class="profile-card">
+                    <h3 id="userLevel">1</h3>
+                    <p><i class="fas fa-level-up-alt"></i> Level</p>
+                </div>
+                <div class="profile-card">
+                    <h3 id="userName">-</h3>
+                    <p><i class="fas fa-user"></i> Username</p>
+                </div>
+                <div class="profile-card">
+                    <h3 id="userRolesCount">0</h3>
+                    <p><i class="fas fa-crown"></i> ยศที่มี</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="message"></div>
+
+        <div class="tabs">
+            <button class="tab active" onclick="showTab('roles')">
+                <i class="fas fa-store"></i> ร้านยศ
+            </button>
+            <button class="tab" onclick="showTab('leaderboard')">
+                <i class="fas fa-trophy"></i> อันดับ
+            </button>
+            <button class="tab" onclick="showTab('achievements')">
+                <i class="fas fa-medal"></i> ความสำเร็จ
+            </button>
+            <button class="tab" onclick="showTab('stats')">
+                <i class="fas fa-chart-bar"></i> สถิติ
+            </button>
+            <button class="tab" onclick="showTab('transfer')">
+                <i class="fas fa-exchange-alt"></i> โอน XP
+            </button>
+        </div>
+
+        <div id="rolesTab" class="tab-content active">
+            <div class="roles-section">
+                <div id="rolesContainer">
+                    <!-- Roles will be loaded here by category -->
+                </div>
+            </div>
+        </div>
+
+        <div id="leaderboardTab" class="tab-content">
+            <div class="roles-section">
+                <h2><i class="fas fa-trophy"></i> XP Leaderboard</h2>
+                <table class="leaderboard-table">
+                    <thead>
+                        <tr>
+                            <th>อันดับ</th>
+                            <th>ผู้ใช้</th>
+                            <th>XP</th>
+                            <th>Level</th>
+                        </tr>
+                    </thead>
+                    <tbody id="leaderboardBody">
+                        <!-- Leaderboard will be loaded here -->
+                    </tbody>
+                </table>
+            </div>
+        </div>
+
+        <div id="achievementsTab" class="tab-content">
+            <div class="roles-section">
+                <h2><i class="fas fa-medal"></i> ความสำเร็จ</h2>
+                <div id="achievementsContainer">
+                    <p style="text-align: center; color: var(--text-secondary);">กรุณาเข้าสู่ระบบเพื่อดูความสำเร็จ</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="statsTab" class="tab-content">
+            <div class="roles-section">
+                <h2><i class="fas fa-chart-bar"></i> สถิติส่วนตัว</h2>
+                <div id="statsContainer">
+                    <p style="text-align: center; color: var(--text-secondary);">กรุณาเข้าสู่ระบบเพื่อดูสถิติ</p>
+                </div>
+            </div>
+        </div>
+
+        <div id="transferTab" class="tab-content">
+            <div class="roles-section">
+                <h2><i class="fas fa-exchange-alt"></i> โอน XP</h2>
+                <div id="transferContainer">
+                    <div class="user-input">
+                        <input type="text" id="transferToUserId" placeholder="User ID ปลายทาง" class="form-control">
+                        <input type="number" id="transferXPAmount" placeholder="จำนวน XP ที่ต้องการโอน" class="form-control">
+                        <button onclick="transferXPUser()" class="btn btn-primary">
+                            <i class="fas fa-paper-plane"></i> โอน XP
+                        </button>
+                    </div>
+                    <div style="margin-top: 15px; padding: 15px; background: var(--bg-secondary); border-radius: 8px;">
+                        <h4>วิธีหา User ID:</h4>
+                        <p>1. เปิด Discord</p>
+                        <p>2. ไปที่ Settings > Advanced</p>
+                        <p>3. เปิด Developer Mode</p>
+                        <p>4. คลิกขวาที่ชื่อผู้ใช้ > Copy ID</p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Role Details Modal -->
+    <div id="roleModal" style="display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; background: rgba(0,0,0,0.5); z-index: 1000;">
+        <div style="position: absolute; top: 50%; left: 50%; transform: translate(-50%, -50%); background: var(--bg-card); padding: 30px; border-radius: 15px; min-width: 500px; max-height: 80vh; overflow-y: auto; border: 1px solid var(--border);">
+            <div style="display: flex; justify-content: space-between; align-items: center; margin-bottom: 20px;">
+                <h3 id="modalRoleName" style="color: var(--accent-primary); margin: 0;"></h3>
+                <button onclick="closeRoleModal()" style="background: none; border: none; font-size: 1.5rem; color: var(--text-secondary); cursor: pointer;">&times;</button>
+            </div>
+
+            <div id="modalRoleContent">
+                <!-- Content will be loaded here -->
+            </div>
+        </div>
+    </div>
+
+    <!-- Real-time connection status -->
+    <div id="connectionStatus" style="position: fixed; bottom: 20px; left: 20px; background: var(--success); color: white; padding: 8px 15px; border-radius: 20px; font-size: 12px; display: none;">
+        <i class="fas fa-wifi"></i> เชื่อมต่อแล้ว
+    </div>
+
+    <script>
+        let currentUser = null;
+        let currentUserXP = 0;
+        let allUsers = {};
+        let allRoles = {};
+        let categories = {};
+        let realtimeInterval;
+
+        // Theme management
+        function setTheme(themeName) {
+            document.body.setAttribute('data-theme', themeName);
+            localStorage.setItem('selectedTheme', themeName);
+
+            // Update active theme button
+            document.querySelectorAll('.theme-btn').forEach(btn => btn.classList.remove('active'));
+            document.querySelector(`.theme-${themeName}`).classList.add('active');
+        }
+
+        // Load saved theme
+        const savedTheme = localStorage.getItem('selectedTheme') || 'default';
+        setTheme(savedTheme);
+
+        // Tab management
+        function showTab(tabName) {
+            // Hide all tab contents
+            document.querySelectorAll('.tab-content').forEach(content => {
+                content.classList.remove('active');
+            });
+
+            // Remove active class from all tabs
+            document.querySelectorAll('.tab').forEach(tab => {
+                tab.classList.remove('active');
+            });
+
+            // Show selected tab
+            document.getElementById(tabName + 'Tab').classList.add('active');
+            event.target.classList.add('active');
+
+            // Load data based on tab
+            if (tabName === 'leaderboard') {
+                loadLeaderboard();
+            } else if (tabName === 'achievements' && currentUser) {
+                loadAchievements();
+            } else if (tabName === 'stats' && currentUser) {
+                loadUserStats();
+            } else if (tabName === 'transfer') {
+                if (!currentUser) {
+                    document.getElementById('transferContainer').innerHTML = '<p style="text-align: center; color: var(--text-secondary);">กรุณาเข้าสู่ระบบเพื่อโอน XP</p>';
+                }
+            }
+        }
+
+        async function loadOverviewStats() {
+            try {
+                const [usersResponse, rolesResponse] = await Promise.all([
+                    fetch('/api/users'),
+                    fetch('/api/roles')
+                ]);
+
+                allUsers = await usersResponse.json();
+                allRoles = await rolesResponse.json();
+
+                const totalUsers = Object.keys(allUsers).length;
+                const totalRoles = Object.keys(allRoles).length;
+                const totalXP = Object.values(allUsers).reduce((sum, user) => sum + user.xp, 0);
+                const totalSales = Object.values(allRoles).reduce((sum, role) => sum + role.price, 0);
+
+                document.getElementById('totalUsers').textContent = totalUsers.toLocaleString();
+                document.getElementById('totalRoles').textContent = totalRoles.toLocaleString();
+                document.getElementById('totalXP').textContent = totalXP.toLocaleString();
+                document.getElementById('totalSales').textContent = totalSales.toLocaleString();
+            } catch (error) {
+                console.error('Error loading overview stats:', error);
+            }
+        }
+
+        function loginWithDiscord() {
+            window.location.href = '/signin';
+        }
+
+        async function loadRoles() {
+            try {
+                const [rolesResponse, categoriesResponse] = await Promise.all([
+                    fetch('/api/roles'),
+                    fetch('/api/categories')
+                ]);
+
+                const roles = await rolesResponse.json();
+                categories = await categoriesResponse.json();
+
+                const rolesContainer = document.getElementById('rolesContainer');
+                rolesContainer.innerHTML = '';
+
+                if (Object.keys(roles).length === 0) {
+                    rolesContainer.innerHTML = '<p style="text-align: center; color: var(--text-secondary);">ยังไม่มียศที่วางขาย</p>';
+                    return;
+                }
+
+                // Get user's owned roles
+                let userRoles = [];
+                if (currentUser) {
+                    try {
+                        const rolesResponse = await fetch(`/api/user/${currentUser}/roles`);
+                        userRoles = await rolesResponse.json();
+                    } catch (error) {
+                        console.log('Error fetching user roles:', error);
+                    }
+                }
+
+                // Group roles by category
+                const rolesByCategory = {};
+                for (const [roleId, roleData] of Object.entries(roles)) {
+                    const category = roleData.category || 'basic';
+                    if (!rolesByCategory[category]) {
+                        rolesByCategory[category] = [];
+                    }
+                    rolesByCategory[category].push({ id: roleId, ...roleData });
+                }
+
+                // Render roles by category
+                for (const [categoryId, categoryRoles] of Object.entries(rolesByCategory)) {
+                    const categoryInfo = categories[categoryId] || { name: 'Unknown', emoji: '❓' };
+
+                    const categorySection = document.createElement('div');
+                    categorySection.className = 'category-section';
+
+                    categorySection.innerHTML = `
+                        <div class="category-header">
+                            <span class="emoji">${categoryInfo.emoji}</span>
+                            <h3>${categoryInfo.name}</h3>
+                            <span style="color: var(--text-secondary); font-size: 0.9rem;">(${categoryRoles.length} ยศ)</span>
+                        </div>
+                        <div class="roles-grid" id="category-${categoryId}"></div>
+                    `;
+
+                    rolesContainer.appendChild(categorySection);
+
+                    const categoryGrid = document.getElementById(`category-${categoryId}`);
+
+                    categoryRoles.forEach(role => {
+                        const canAfford = currentUser && currentUserXP >= role.price;
+                        const alreadyOwned = userRoles.includes(role.id);
+
+                        const roleCard = document.createElement('div');
+                        roleCard.className = 'role-card';
+
+                        roleCard.innerHTML = `
+                            <h4>${role.name}</h4>
+                            <div class="role-price">${role.price.toLocaleString()} XP</div>
+                            <div class="role-actions">
+                                <button class="btn ${alreadyOwned ? 'btn-success' : canAfford && currentUser ? 'btn-primary' : ''}"
+                                        ${!canAfford || !currentUser || alreadyOwned ? 'disabled' : ''}
+                                        onclick="buyRole('${role.id}', '${role.name}', ${role.price})">
+                                    <i class="fas fa-${alreadyOwned ? 'check' : canAfford && currentUser ? 'shopping-cart' : 'lock'}"></i>
+                                    ${!currentUser ? 'กรุณาเข้าสู่ระบบก่อน' :
+                                      alreadyOwned ? 'คุณมียศนี้แล้ว' :
+                                      !canAfford ? 'XP ไม่เพียงพอ' : 'ซื้อยศ'}
+                                </button>
+                                <button class="btn-secondary" onclick="showRoleDetails('${role.id}')">
+                                    <i class="fas fa-info-circle"></i> ดูรายละเอียด
+                                </button>
+                            </div>
+                        `;
+
+                        categoryGrid.appendChild(roleCard);
+                    });
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดยศ', 'error');
+            }
+        }
+
+        async function loadLeaderboard() {
+            try {
+                const response = await fetch('/api/leaderboard');
+                const leaderboard = await response.json();
+
+                const tbody = document.getElementById('leaderboardBody');
+                tbody.innerHTML = '';
+
+                leaderboard.forEach(([userId, userData], index) => {
+                    const row = document.createElement('tr');
+                    const rank = index + 1;
+                    let rankDisplay = rank;
+
+                    if (rank === 1) rankDisplay = '🥇';
+                    else if (rank === 2) rankDisplay = '🥈';
+                    else if (rank === 3) rankDisplay = '🥉';
+
+                    row.innerHTML = `
+                        <td class="rank">${rankDisplay}</td>
+                        <td>${userData.username}</td>
+                        <td>${userData.xp.toLocaleString()}</td>
+                        <td>${userData.level || 1}</td>
+                    `;
+
+                    tbody.appendChild(row);
+                });
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดอันดับ', 'error');
+            }
+        }
+
+        async function loadAchievements() {
+            if (!currentUser) return;
+
+            try {
+                const [statsResponse, achievementsResponse] = await Promise.all([
+                    fetch(`/api/user/${currentUser}/stats`),
+                    fetch('/api/achievements')
+                ]);
+
+                const stats = await statsResponse.json();
+                const achievements = await achievementsResponse.json();
+
+                const container = document.getElementById('achievementsContainer');
+                container.innerHTML = '';
+
+                const userAchievements = stats.achievements || [];
+
+                const achievementsList = document.createElement('div');
+                achievementsList.style.display = 'grid';
+                achievementsList.style.gridTemplateColumns = 'repeat(auto-fit, minmax(250px, 1fr))';
+                achievementsList.style.gap = '15px';
+
+                for (const [achId, achInfo] of Object.entries(achievements)) {
+                    const unlocked = userAchievements.includes(achId);
+
+                    const achCard = document.createElement('div');
+                    achCard.style.padding = '20px';
+                    achCard.style.borderRadius = '10px';
+                    achCard.style.border = `2px solid ${unlocked ? 'var(--success)' : 'var(--border)'}`;
+                    achCard.style.background = unlocked ? 'rgba(40, 167, 69, 0.1)' : 'var(--bg-card)';
+                    achCard.style.textAlign = 'center';
+                    achCard.style.opacity = unlocked ? '1' : '0.6';
+
+                    achCard.innerHTML = `
+                        <div style="font-size: 2rem; margin-bottom: 10px;">${achInfo.emoji}</div>
+                        <h4 style="color: var(--text-primary); margin-bottom: 5px;">${achInfo.name}</h4>
+                        <p style="color: var(--text-secondary); font-size: 0.9rem;">${achInfo.description}</p>
+                        ${unlocked ? '<div class="achievement-badge">ปลดล็อคแล้ว</div>' : '<div style="color: var(--text-secondary); font-size: 0.8rem;">ยังไม่ได้ปลดล็อค</div>'}
+                    `;
+
+                    achievementsList.appendChild(achCard);
+                }
+
+                container.appendChild(achievementsList);
+
+                const summary = document.createElement('div');
+                summary.style.textAlign = 'center';
+                summary.style.marginTop = '20px';
+                summary.style.padding = '15px';
+                summary.style.background = 'var(--bg-card)';
+                summary.style.borderRadius = '10px';
+                summary.innerHTML = `ปลดล็อคแล้ว: ${userAchievements.length}/${Object.keys(achievements).length} ความสำเร็จ`;
+
+                container.appendChild(summary);
+
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดความสำเร็จ', 'error');
+            }
+        }
+
+        async function loadUserStats() {
+            if (!currentUser) return;
+
+            try {
+                const response = await fetch(`/api/user/${currentUser}/stats`);
+                const stats = await response.json();
+
+                const container = document.getElementById('statsContainer');
+                container.innerHTML = '';
+
+                const statsGrid = document.createElement('div');
+                statsGrid.style.display = 'grid';
+                statsGrid.style.gridTemplateColumns = 'repeat(auto-fit, minmax(200px, 1fr))';
+                statsGrid.style.gap = '20px';
+
+                const statCards = [
+                    { label: 'ข้อความที่ส่ง', value: stats.messages || 0, icon: 'fas fa-comments' },
+                    { label: 'XP ที่ใช้ไป', value: (stats.total_spent || 0).toLocaleString(), icon: 'fas fa-coins' },
+                    { label: 'ยศที่ซื้อ', value: stats.roles_bought || 0, icon: 'fas fa-crown' },
+                    { label: 'ความสำเร็จ', value: (stats.achievements || []).length, icon: 'fas fa-trophy' }
+                ];
+
+                statCards.forEach(stat => {
+                    const card = document.createElement('div');
+                    card.className = 'stat-card';
+                    card.innerHTML = `
+                        <div class="icon"><i class="${stat.icon}"></i></div>
+                        <div class="value">${stat.value}</div>
+                        <div class="label">${stat.label}</div>
+                    `;
+                    statsGrid.appendChild(card);
+                });
+
+                container.appendChild(statsGrid);
+
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดสถิติ', 'error');
+            }
+        }
+
+        async function buyRole(roleId, roleName, price) {
+            if (!currentUser) {
+                showMessage('กรุณาเข้าสู่ระบบด้วยรหัสก่อน', 'error');
+                return false;
+            }
+
+            if (currentUserXP < price) {
+                showMessage(`XP ไม่เพียงพอ! คุณมี ${currentUserXP.toLocaleString()} XP แต่ต้อง ${price.toLocaleString()} XP`, 'error');
+                return false;
+            }
+
+            // Check if user already owns this role
+            try {
+                const rolesResponse = await fetch(`/api/user/${currentUser}/roles`);
+                const userRoles = await rolesResponse.json();
+
+                if (userRoles.includes(roleId)) {
+                    showMessage('คุณมียศนี้อยู่แล้ว!', 'error');
+                    return false;
+                }
+            } catch (error) {
+                console.log('Error checking user roles:', error);
+            }
+
+            try {
+                const response = await fetch('/api/purchase', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUser,
+                        role_id: roleId
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentUserXP -= price;
+                    document.getElementById('userXP').textContent = currentUserXP.toLocaleString();
+                    showMessage(`ซื้อยศ "${roleName}" สำเร็จ! 🎉`, 'success');
+
+                    // อัพเดทจำนวนยศที่มี
+                    const currentCount = parseInt(document.getElementById('userRolesCount').textContent);
+                    document.getElementById('userRolesCount').textContent = currentCount + 1;
+
+                    loadRoles(); // Reload to update button states
+                    return true;
+                } else {
+                    showMessage(result.message, 'error');
+                    return false;
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการซื้อยศ', 'error');
+                return false;
+            }
+        }
+
+        function showMessage(text, type) {
+            const messageDiv = document.getElementById('message');
+            messageDiv.innerHTML = `<div class="message ${type}">${text}</div>`;
+            setTimeout(() => {
+                messageDiv.innerHTML = '';
+            }, 5000);
+        }
+
+        // Role details functions
+        async function showRoleDetails(roleId) {
+            try {
+                const [rolesResponse, abilitiesResponse] = await Promise.all([
+                    fetch('/api/roles'),
+                    fetch(`/api/admin/role-abilities/${roleId}`)
+                ]);
+
+                const roles = await rolesResponse.json();
+                const abilities = await abilitiesResponse.json();
+                const roleData = roles[roleId];
+
+                if (!roleData) {
+                    showMessage('ไม่พบข้อมูลยศ', 'error');
+                    return;
+                }
+
+                document.getElementById('modalRoleName').textContent = roleData.name;
+
+                // Get user's ownership status
+                let userOwnsRole = false;
+                if (currentUser) {
+                    try {
+                        const userRolesResponse = await fetch(`/api/user/${currentUser}/roles`);
+                        const userRoles = await userRolesResponse.json();
+                        userOwnsRole = userRoles.includes(roleId);
+                    } catch (error) {
+                        console.log('Error checking user roles:', error);
+                    }
+                }
+
+                const categoryInfo = categories[roleData.category] || { name: 'Unknown', emoji: '❓' };
+
+                let content = `
+                    <div class="role-details-section">
+                        <div class="role-price-info">
+                            <div class="role-price-large">${roleData.price.toLocaleString()} XP</div>
+                            <div class="role-price-comparison">
+                                ${currentUser && currentUserXP >= roleData.price ?
+                                    '✅ คุณสามารถซื้อยศนี้ได้' :
+                                    currentUser ? `❌ ต้องการ XP อีก ${(roleData.price - currentUserXP).toLocaleString()}` :
+                                    '⚠️ กรุณาเข้าสู่ระบบเพื่อดูสถานะ'}
+                            </div>
+                        </div>
+                    </div>
+
+                    <div class="role-details-section">
+                        <h3><i class="fas fa-info-circle"></i> ข้อมูลทั่วไป</h3>
+                        <div class="role-stats">
+                            <div class="stat-item">
+                                <span class="stat-label">หมวดหมู่:</span>
+                                <span class="stat-value">${categoryInfo.emoji} ${categoryInfo.name}</span>
+                            </div>
+                            <div class="stat-item">
+                                <span class="stat-label">สถานะของคุณ:</span>
+                                <span class="stat-value ${userOwnsRole ? 'owned' : currentUser && currentUserXP >= roleData.price ? 'affordable' : 'expensive'}">
+                                    ${userOwnsRole ? '✅ คุณมียศนี้แล้ว' :
+                                      currentUser && currentUserXP >= roleData.price ? '💰 ซื้อได้' :
+                                      currentUser ? '🔒 XP ไม่พียงพอ' : '❓ กรุณาเข้าสู่ระบบ'}
+                                </span>
+                            </div>
+                        </div>
+                    </div>
+                `;
+
+                if (abilities && abilities.length > 0) {
+                    content += `
+                        <div class="role-details-section">
+                            <h3><i class="fas fa-star"></i> ความสามารถพิเศษ</h3>
+                            <div class="role-abilities-list">
+                                ${abilities.map(ability => `
+                                    <div class="role-ability-item">
+                                        <strong>${ability.name}</strong>
+                                        <div style="font-size: 0.9rem; color: var(--text-secondary); margin-top: 4px;">
+                                            ${ability.description}
+                                        </div>
+                                        <div style="margin-top: 6px;">
+                                            <span style="background: var(--accent-primary); color: white; padding: 2px 6px; border-radius: 3px; font-size: 0.8rem;">
+                                                ${getAbilityTypeText(ability.type)}
+                                            </span>
+                                        </div>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+
+                if (currentUser && !userOwnsRole) {
+                    // Check purchase eligibility
+                    const eligibilityResponse = await fetch('/api/check-purchase-eligibility', {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'application/json' },
+                        body: JSON.stringify({
+                            user_id: currentUser,
+                            role_id: roleId
+                        })
+                    });
+                    const eligibility = await eligibilityResponse.json();
+
+                    if (currentUserXP >= roleData.price && eligibility.can_purchase) {
+                        content += `
+                            <div style="margin-top: 20px; text-align: center;">
+                                <button class="btn btn-primary" onclick="buyRoleFromModal('${roleId}', '${roleData.name}', ${roleData.price})" style="padding: 12px 30px; font-size: 1.1rem;">
+                                    <i class="fas fa-shopping-cart"></i> ซื้อยศนี้เลย
+                                </button>
+                            </div>
+                        `;
+                    } else {
+                        let reason = '';
+                        if (currentUserXP < roleData.price) {
+                            reason = `XP ไม่เพียงพอ (ต้องการ ${roleData.price.toLocaleString()} XP)`;
+                        } else if (!eligibility.can_purchase) {
+                            reason = eligibility.reason;
+                        }
+
+                        content += `
+                            <div style="margin-top: 20px; text-align: center;">
+                                <button class="btn btn-secondary" disabled style="padding: 12px 30px; font-size: 1.1rem;">
+                                    <i class="fas fa-lock"></i> ไม่สามารถซื้อได้
+                                </button>
+                                <p style="color: #dc3545; margin-top: 10px; font-size: 0.9rem;">${reason}</p>
+                            </div>
+                        `;
+                    }
+                }
+
+                document.getElementById('modalRoleContent').innerHTML = content;
+                document.getElementById('roleModal').style.display = 'block';
+
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโหลดรายละเอียดยศ', 'error');
+            }
+        }
+
+        function getAbilityTypeText(type) {
+            const types = {
+                'channel_access': 'เข้าถึงช่องพิเศษ',
+                'voice_priority': 'ลำดับความสำคัญในห้องเสียง',
+                'message_emoji': 'ใช้อีโมจิพิเศษ',
+                'nickname_change': 'เปลี่ยนชื่อเล่น',
+                'embed_links': 'ส่งลิงก์แบบฝัง',
+                'file_upload': 'อัปโหลดไฟล์',
+                'mention_everyone': 'แมนชั่น @everyone',
+                'ban_members': 'แบนสมาชิก',
+                'kick_members': 'เตะสมาชิก',
+                'manage_messages': 'จัดการข้อความ'
+            };
+            return types[type] || type;
+        }
+
+        function closeRoleModal() {
+            document.getElementById('roleModal').style.display = 'none';
+        }
+
+        async function buyRoleFromModal(roleId, roleName, price) {
+            const success = await buyRole(roleId, roleName, price);
+            if (success) {
+                closeRoleModal();
+            }
+        }
+
+        // Real-time updates for main page
+        function startRealtimeUpdates() {
+            document.getElementById('connectionStatus').style.display = 'block';
+
+            realtimeInterval = setInterval(async () => {
+                try {
+                    await loadOverviewStats();
+
+                    // Update connection status
+                    const statusEl = document.getElementById('connectionStatus');
+                    statusEl.innerHTML = '<i class="fas fa-wifi"></i> อัปเดตล่าสุด: ' + new Date().toLocaleTimeString('th-TH');
+                    statusEl.style.background = 'var(--success)';
+                } catch (error) {
+                    const statusEl = document.getElementById('connectionStatus');
+                    statusEl.innerHTML = '<i class="fas fa-exclamation-triangle"></i> ปัญหาการเชื่อมต่อ';
+                    statusEl.style.background = 'var(--danger)';
+                }
+            }, 10000); // Update every 10 seconds
+        }
+
+        function stopRealtimeUpdates() {
+            if (realtimeInterval) {
+                clearInterval(realtimeInterval);
+                document.getElementById('connectionStatus').style.display = 'none';
+            }
+        }
+
+        // Modified buyRole function to return success status
+        async function buyRole(roleId, roleName, price) {
+            if (!currentUser) {
+                showMessage('กรุณาเข้าสู่ระบบด้วยรหัสก่อน', 'error');
+                return false;
+            }
+
+            if (currentUserXP < price) {
+                showMessage(`XP ไม่เพียงพอ! คุณมี ${currentUserXP.toLocaleString()} XP แต่ต้อง ${price.toLocaleString()} XP`, 'error');
+                return false;
+            }
+
+            // Check if user already owns this role
+            try {
+                const rolesResponse = await fetch(`/api/user/${currentUser}/roles`);
+                const userRoles = await rolesResponse.json();
+
+                if (userRoles.includes(roleId)) {
+                    showMessage('คุณมียศนี้อยู่แล้ว!', 'error');
+                    return false;
+                }
+            } catch (error) {
+                console.log('Error checking user roles:', error);
+            }
+
+            try {
+                const response = await fetch('/api/purchase', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json',
+                    },
+                    body: JSON.stringify({
+                        user_id: currentUser,
+                        role_id: roleId
+                    })
+                });
+
+                const result = await response.json();
+
+                if (result.success) {
+                    currentUserXP -= price;
+                    document.getElementById('userXP').textContent = currentUserXP.toLocaleString();
+                    showMessage(`ซื้อยศ "${roleName}" สำเร็จ! 🎉`, 'success');
+
+                    // อัพเดทจำนวนยศที่มี
+                    const currentCount = parseInt(document.getElementById('userRolesCount').textContent);
+                    document.getElementById('userRolesCount').textContent = currentCount + 1;
+
+                    loadRoles(); // Reload to update button states
+                    return true;
+                } else {
+                    showMessage(result.message, 'error');
+                    return false;
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการซื้อยศ', 'error');
+                return false;
+            }
+        }
+
+        // Load announcements
+        async function loadAnnouncements() {
+            try {
+                const response = await fetch('/api/broadcasts');
+                const announcements = await response.json();
+
+                const activeAnnouncements = announcements.filter(ann => ann.active);
+
+                if (activeAnnouncements.length > 0) {
+                    showAnnouncementPopup(activeAnnouncements);
+                }
+            } catch (error) {
+                console.error('Error loading announcements:', error);
+            }
+        }
+
+        function showAnnouncementPopup(announcements) {
+            const modal = document.getElementById('announcementModal');
+            const content = document.getElementById('announcementContent');
+
+            const announcementHTML = announcements.map((ann, index) => {
+                const typeColors = {
+                    'info': '#17a2b8',
+                    'success': '#28a745',
+                    'warning': '#ffc107',
+                    'error': '#dc3545'
+                };
+
+                const typeIcons = {
+                    'info': '📢',
+                    'success': '🎉',
+                    'warning': '⚠️',
+                    'error': '❌'
+                };
+
+                return `
+                    <div style="padding: 20px; ${index < announcements.length - 1 ? 'border-bottom: 1px solid #eee;' : ''}">
+                        <div style="display: flex; align-items: center; margin-bottom: 10px;">
+                            <span style="font-size: 1.5rem; margin-right: 10px;">${typeIcons[ann.type] || '📢'}</span>
+                            <h3 style="margin: 0; color: ${typeColors[ann.type] || '#333'};">${ann.title}</h3>
+                        </div>
+                        <p style="margin: 10px 0; line-height: 1.5; color: #666;">${ann.message}</p>
+                        <small style="color: #999;">เผยแพร่: ${new Date(ann.timestamp).toLocaleString('th-TH')}</small>
+                    </div>
+                `;
+            }).join('');
+
+            content.innerHTML = `
+                ${announcementHTML}
+                <div style="padding: 20px; text-align: center; border-top: 1px solid #eee;">
+                    <button onclick="closeAnnouncementPopup()" style="padding: 10px 30px; background: #667eea; color: white; border: none; border-radius: 8px; cursor: pointer; font-size: 1rem;">
+                        เข้าใจแล้ว
+                    </button>
+                </div>
+            `;
+
+            modal.style.display = 'block';
+
+            // Auto close after 30 seconds
+            setTimeout(() => {
+                if (modal.style.display === 'block') {
+                    closeAnnouncementPopup();
+                }
+            }, 30000);
+        }
+
+        function closeAnnouncementPopup() {
+            document.getElementById('announcementModal').style.display = 'none';
+        }
+
+        // Close popup when clicking outside
+        document.getElementById('announcementModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeAnnouncementPopup();
+            }
+        });
+
+        // Load categories function
+        async function loadCategories() {
+            try {
+                const response = await fetch('/api/categories');
+                categories = await response.json();
+            } catch (error) {
+                console.error('Error loading categories:', error);
+            }
+        }
+
+        // Transfer XP function
+        async function transferXPUser() {
+            if (!currentUser) {
+                showMessage('กรุณาเข้าสู่ระบบก่อน', 'error');
+                return;
+            }
+
+            const toUserId = document.getElementById('transferToUserId').value.trim();
+            const amount = parseInt(document.getElementById('transferXPAmount').value);
+
+            if (!toUserId || !amount || amount <= 0) {
+                showMessage('กรุณากรอกข้อมูลให้ครบถ้วน', 'error');
+                return;
+            }
+
+            if (amount > currentUserXP) {
+                showMessage(`XP ไม่เพียงพอ! คุณมี ${currentUserXP.toLocaleString()} XP`, 'error');
+                return;
+            }
+
+            try {
+                const response = await fetch('/api/transfer-xp', {
+                    method: 'POST',
+                    headers: {'Content-Type': 'application/json'},
+                    body: JSON.stringify({
+                        from_user_id: currentUser,
+                        to_user_id: toUserId,
+                        amount: amount
+                    })
+                });
+
+                const result = await response.json();
+                if (result.success) {
+                    currentUserXP -= amount;
+                    document.getElementById('userXP').textContent = currentUserXP.toLocaleString();
+                    document.getElementById('transferToUserId').value = '';
+                    document.getElementById('transferXPAmount').value = '';
+                    showMessage(`โอน ${amount.toLocaleString()} XP สำเร็จ!`, 'success');
+                } else {
+                    showMessage(result.message, 'error');
+                }
+            } catch (error) {
+                showMessage('เกิดข้อผิดพลาดในการโอน XP', 'error');
+            }
+        }
+
+        
+
+        // เช็คสถานะการเข้าสู่ระบบ
+        async function checkAuthStatus() {
+            try {
+                const response = await fetch('/api/auth/status');
+                const data = await response.json();
+
+                if (data.authenticated) {
+                    currentUser = data.user.id;
+                    currentUserXP = data.user.xp;
+                    showUserProfile(data.user);
+                } else {
+                    showLoginSection();
+                }
+            } catch (error) {
+                console.error('Error checking auth status:', error);
+                showLoginSection();
+            }
+        }
+
+        function redirectToLogin() {
+            // This function is no longer needed as we are using code login directly
+            // but kept here in case it's used elsewhere or for future reference
+        }
+
+        function logout() {
+            window.location.href = '/logout';
+        }
+
+        function showUserProfile(userData) {
+            document.getElementById('loginSection').style.display = 'none';
+            document.getElementById('userProfile').style.display = 'grid';
+
+            // อัพเดทข้อมูลผู้ใช้
+            document.getElementById('userXP').textContent = userData.xp.toLocaleString();
+            document.getElementById('userLevel').textContent = userData.level;
+            document.getElementById('userName').textContent = userData.username;
+
+            // แสดงข้อมูลเพิ่มเติม
+            loadUserRolesCount(userData.id);
+        }
+
+        function showLoginSection() {
+            document.getElementById('loginSection').style.display = 'block';
+            document.getElementById('userProfile').style.display = 'none';
+        }
+
+        async function loadUserRolesCount(userId) {
+            try {
+                const response = await fetch(`/api/user/${userId}/roles`);
+                const userRoles = await response.json();
+                document.getElementById('userRolesCount').textContent = userRoles.length;
+            } catch (error) {
+                console.error('Error loading user roles count:', error);
+                document.getElementById('userRolesCount').textContent = '0';
+            }
+        }
+
+        // Initialize
+        document.addEventListener('DOMContentLoaded', async () => {
+            // Check for error parameters
+            const urlParams = new URLSearchParams(window.location.search);
+            const error = urlParams.get('error');
+            
+            if (error) {
+                let errorMessage = 'เกิดข้อผิดพลาดในการเข้าสู่ระบบ';
+                switch(error) {
+                    case 'oauth_not_configured':
+                        errorMessage = 'ระบบ OAuth ยังไม่ได้ตั้งค่า';
+                        break;
+                    case 'invalid_state':
+                        errorMessage = 'สถานะการเข้าสู่ระบบไม่ถูกต้อง';
+                        break;
+                    case 'state_mismatch':
+                        errorMessage = 'สถานะการเข้าสู่ระบบไม่ตรงกัน';
+                        break;
+                    case 'oauth_failed':
+                        errorMessage = 'การเข้าสู่ระบบล้มเหลว';
+                        break;
+                }
+                showMessage(errorMessage, 'error');
+                
+                // Remove error parameter from URL
+                window.history.replaceState({}, document.title, window.location.pathname);
+            }
+
+            await checkAuthStatus();
+
+            loadOverviewStats();
+            loadCategories();
+            loadRoles();
+            loadLeaderboard();
+
+            // Show announcements after a short delay
+            setTimeout(loadAnnouncements, 1000);
+
+            // Start real-time updates
+            startRealtimeUpdates();
+        });
+    </script>
+</body>
+</html>

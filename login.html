@@ -1,0 +1,181 @@
+
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>เข้าสู่ระบบ - Discord Role Shop</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: #333;
+        }
+
+        .login-container {
+            background: white;
+            padding: 40px;
+            border-radius: 15px;
+            box-shadow: 0 15px 35px rgba(0,0,0,0.2);
+            width: 100%;
+            max-width: 400px;
+            text-align: center;
+        }
+
+        .login-container h1 {
+            color: #667eea;
+            margin-bottom: 30px;
+            font-size: 2rem;
+        }
+
+        .login-form {
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        .form-group {
+            text-align: left;
+        }
+
+        .form-group label {
+            display: block;
+            margin-bottom: 8px;
+            font-weight: 600;
+            color: #555;
+        }
+
+        .form-group input {
+            width: 100%;
+            padding: 15px;
+            border: 2px solid #e1e5e9;
+            border-radius: 8px;
+            font-size: 16px;
+            transition: border-color 0.3s ease;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+            text-align: center;
+            font-weight: bold;
+        }
+
+        .form-group input:focus {
+            outline: none;
+            border-color: #667eea;
+            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+        }
+
+        .login-btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            color: white;
+            padding: 15px 30px;
+            border: none;
+            border-radius: 8px;
+            font-size: 16px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: transform 0.2s ease;
+        }
+
+        .login-btn:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 25px rgba(102, 126, 234, 0.3);
+        }
+
+        .error-message {
+            background: #f8d7da;
+            color: #721c24;
+            padding: 12px;
+            border-radius: 6px;
+            border: 1px solid #f5c6cb;
+            margin-bottom: 20px;
+        }
+
+        .info-box {
+            background: #d1ecf1;
+            color: #0c5460;
+            padding: 15px;
+            border-radius: 6px;
+            border: 1px solid #bee5eb;
+            margin-top: 20px;
+            font-size: 14px;
+        }
+
+        .back-link {
+            margin-top: 20px;
+        }
+
+        .back-link a {
+            color: #667eea;
+            text-decoration: none;
+            font-weight: 500;
+        }
+
+        .back-link a:hover {
+            text-decoration: underline;
+        }
+    </style>
+</head>
+<body>
+    <div class="login-container">
+        <h1>🔐 เข้าสู่ระบบ</h1>
+        
+        {% if error %}
+        <div class="error-message">
+            {{ error }}
+        </div>
+        {% endif %}
+
+        <form method="POST" class="login-form">
+            <div class="form-group">
+                <label for="login_code">รหัสเข้าสู่ระบบ:</label>
+                <input 
+                    type="text" 
+                    id="login_code" 
+                    name="login_code" 
+                    placeholder="กรอกรหัส 6 ตัว"
+                    maxlength="6"
+                    required
+                    oninput="validateCode(this)"
+                >
+            </div>
+            
+            <button type="submit" class="login-btn">
+                เข้าสู่ระบบ
+            </button>
+        </form>
+
+        <div class="info-box">
+            <strong>💡 วิธีการใช้งาน:</strong><br>
+            1. ติดต่อแอดมินเพื่อขอรหัสเข้าสู่ระบบ<br>
+            2. กรอกรหัส 6 ตัวอักษรที่ได้รับ<br>
+            3. กดเข้าสู่ระบบเพื่อเริ่มใช้งาน
+        </div>
+
+        <div class="back-link">
+            <a href="/">← กลับหน้าหลัก</a>
+        </div>
+    </div>
+
+    <script>
+        function validateCode(input) {
+            // อนุญาตเฉพาะ A-Z และ 0-9
+            let value = input.value.toUpperCase();
+            value = value.replace(/[^A-Z0-9]/g, '');
+            input.value = value;
+        }
+
+        // Focus ที่ input เมื่อโหลดหน้า
+        document.getElementById('login_code').focus();
+    </script>
+</body>
+</html>
